@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Boolean logic practice – {pupil_name}</title>
+  <style>
+    body { font-family: sans-serif; max-width: 700px; margin: 2rem auto; }
+    table { border-collapse: collapse; margin-top: 1rem; }
+    th, td { border: 1px solid #999; padding: 0.3rem 0.6rem; text-align: center; }
+    input[type="text"] { width: 2rem; text-align: center; }
+    .ok { color: green; }
+    .bad { color: darkred; }
+  </style>
+</head>
+<body>
+  <h1>Boolean logic practice – {pupil_name}</h1>
+
+  <p>
+    Consider the circuit where the output is <code>Y = NOT(A AND B)</code>.
+    Complete the truth table for Y.
+  </p>
+
+  <p>You may refer to the diagram your teacher shows on the board.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>A</th><th>B</th><th>Y</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>0</td><td>0</td><td><input id="y0" type="text" maxlength="1"></td></tr>
+      <tr><td>0</td><td>1</td><td><input id="y1" type="text" maxlength="1"></td></tr>
+      <tr><td>1</td><td>0</td><td><input id="y2" type="text" maxlength="1"></td></tr>
+      <tr><td>1</td><td>1</td><td><input id="y3" type="text" maxlength="1"></td></tr>
+    </tbody>
+  </table>
+
+  <button onclick="check()">Check answers</button>
+  <p id="result"></p>
+
+<script>
+function check() {
+  const correct = ["1","1","1","0"]; // Y = NOT(A AND B)
+  let ok = true;
+  for (let i = 0; i < 4; i++) {
+    const val = document.getElementById("y" + i).value.trim();
+    if (val !== correct[i]) ok = false;
+  }
+  const result = document.getElementById("result");
+  if (ok) {
+    result.textContent = "All correct – well done.";
+    result.className = "ok";
+  } else {
+    result.textContent = "Something's wrong – check your values and try again.";
+    result.className = "bad";
+  }
+}
+</script>
+</body>
+</html>
